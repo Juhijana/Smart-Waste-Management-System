@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Smart Waste Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta http-equiv="refresh" content="3">
+</head>
+
+<body>
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/admin">Admin</a>
+    <a href="/alerts">Alerts</a>
+    <a href="/analytics">Analytics</a>
+    <a href="/route">Route</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/about">About</a>
+</div>
+<h1>🌿 Smart Waste Management Dashboard</h1>
+
+<div class="container">
+
+
+{% if bins and bins|length > 0 %}
+
+    {% for bin in bins %}
+    <div class="card">
+
+        <h3>🗑️ Bin {{ bin.id }}</h3>
+
+        <div class="bar">
+           <div class="fill 
+    {% if bin.level > 80 %}high
+    {% elif bin.level > 40 %}medium
+    {% else %}low
+    {% endif %}"
+    style="width: {{ bin.level }}%;">
+</div>
+        </div>
+
+        <p>
+            <strong>{{ bin.level }}%</strong> -
+            <span class="status {{ bin.color }}">
+                {{ bin.status }}
+            </span>
+        </p>
+
+        <!-- 🔥 NEW SECTION: ADD / REMOVE -->
+        <div class="waste-change">
+            <p class="add">➕ Added: {{ bin.added }}</p>
+            <p class="remove">➖ Removed: {{ bin.removed }}</p>
+        </div>
+
+    </div>
+    {% endfor %}
+
+{% else %}
+    <p class="error">⚠️ No bin data received from backend!</p>
+{% endif %}
+
+
+</div>
+
+<hr>
+
+<div class="section">
+    <h2>♻️ LRU Cache (Recent Bins)</h2>
+    <div class="lru-box">
+        {% for val in lru.split() if val.isdigit() %}
+            <span class="lru-item">{{ val }}</span>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="section">
+    <h2>🚛 Waste Collection Route</h2>
+    <div class="route-box">
+        {% for val in graph.split() if val.isdigit() %}
+            <span class="route-item">{{ val }}</span>
+            {% if not loop.last %} ➡ {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+<br>
+
+
+
+</body>
+</html>

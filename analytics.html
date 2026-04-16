@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Waste Analytics</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/admin">Admin</a>
+    <a href="/alerts">Alerts</a>
+    <a href="/analytics">Analytics</a>
+    <a href="/route">Route</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/about">About</a>
+</div>
+
+<h1>📊 Waste Analytics Dashboard</h1>
+
+<div class="analytics-container">
+
+
+<!-- Total Waste -->
+<div class="analytics-card total">
+    <h2>🗑️ Total Waste</h2>
+    <p>{{ total }}%</p>
+</div>
+
+<!-- Average Waste -->
+<div class="analytics-card avg">
+    <h2>📈 Average Waste</h2>
+    <p>{{ avg }}%</p>
+</div>
+
+<!-- Max Bin -->
+<div class="analytics-card max">
+    <h2>🚨 Most Filled Bin</h2>
+    <p>Bin {{ max_bin.id }}</p>
+    <span>{{ max_bin.level }}%</span>
+</div>
+
+
+</div>
+
+<!-- Simple Bar Visualization -->
+
+<h2>📊 Visual Representation</h2>
+
+<div class="bar-chart">
+    <div class="bar total-bar" style="width: {{ total/5 }}%;">
+        Total
+    </div>
+
+
+<div class="bar avg-bar" style="width: {{ avg }}%;">
+    Avg
+</div>
+
+<div class="bar max-bar" style="width: {{ max_bin.level }}%;">
+    Max
+</div>
+
+
+</div>
+
+<br>
+
+
+<div style="text-align:center;">
+    <a href="/" class="btn">⬅ Back to Home</a>
+</div>
+</body>
+</html>

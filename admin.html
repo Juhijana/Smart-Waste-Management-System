@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/admin">Admin</a>
+    <a href="/alerts">Alerts</a>
+    <a href="/analytics">Analytics</a>
+    <a href="/route">Route</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/about">About</a>
+</div>
+
+<h1>⚙️ Admin Control Panel</h1>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash">
+      {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
+<div class="admin-container">
+
+    <div class="admin-card">
+        <h2>➕ Add Bin</h2>
+        <p>Add a new waste bin</p>
+        <a href="/add_bin" class="admin-btn add-btn">Add</a>
+    </div>
+
+    <div class="admin-card">
+        <h2>❌ Remove Bin</h2>
+        <p>Remove last bin</p>
+        <a href="/remove_bin" class="admin-btn remove-btn">Remove</a>
+    </div>
+
+    <div class="admin-card">
+        <h2>🔄 Reset System</h2>
+        <p>Reset all bins</p>
+        <a href="/reset_system" class="admin-btn reset-btn">Reset</a>
+    </div>
+
+</div>
+
+<div style="text-align:center;">
+    <a href="/" class="btn">⬅ Back to Home</a>
+</div>
+
+</body>
+</html>

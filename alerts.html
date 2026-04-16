@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alerts</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/admin">Admin</a>
+    <a href="/alerts">Alerts</a>
+    <a href="/analytics">Analytics</a>
+    <a href="/route">Route</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/about">About</a>
+</div>
+
+<h2>🚨 Critical Waste Alerts</h2>
+
+<div class="container">
+
+{% if bins %}
+    {% for bin in bins %}
+    <div class="card" style="border: 2px solid red;">
+        <h3>🗑️ Bin {{bin.id}}</h3>
+        <p style="color:red;"><strong>{{bin.level}}% FULL</strong></p>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>✅ No critical bins right now!</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>
